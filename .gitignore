@@ -16,3 +16,6 @@ test-results/
 
 # Original Christmas artwork; optimized copy lives in public/themes/christmas/
 /Gemini_Generated_Image_tx14jutx14jutx14.png
+/listTetMusic/
+.vercel
+.env*

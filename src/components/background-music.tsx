@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 type Playback = "paused" | "loading" | "playing" | "error";
 
-export function BackgroundMusic({ src, children }: { src: string; children: ReactNode }) {
+export function BackgroundMusic({ src, playlist, children }: { src: string; playlist?: readonly string[]; children: ReactNode }) {
+  const track = useRef(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const wanted = useRef(false);
   const awaitingGesture = useRef(false);
@@ -111,7 +112,14 @@ export function BackgroundMusic({ src, children }: { src: string; children: Reac
         ref={audioRef}
         src={src}
         preload="none"
-        loop
+        loop={!playlist?.length}
+        onEnded={() => {
+          const audio = audioRef.current;
+          if (!audio || !playlist?.length || !wanted.current) return;
+          track.current = (track.current + 1) % playlist.length;
+          audio.src = playlist[track.current]!;
+          void start();
+        }}
         onPlaying={() => {
           if (!wanted.current) audioRef.current?.pause();
           else setPlayback("playing");

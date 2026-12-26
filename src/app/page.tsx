@@ -14,7 +14,7 @@ export default function Home() {
       <Book>
         <BookPages />
       </Book>
-      <BackgroundMusic src={theme.music}><theme.Record /></BackgroundMusic>
+      <BackgroundMusic src={theme.music} playlist={theme.playlist}><theme.Record /></BackgroundMusic>
     </>
   );
 }

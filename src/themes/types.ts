@@ -5,6 +5,7 @@ export interface SiteTheme {
   name: string;
   background: string;
   music: string;
+  playlist?: readonly string[];
   colors: CSSProperties & Record<`--${string}`, string>;
   Effects: ComponentType;
   Record: ComponentType;

@@ -1856,3 +1856,21 @@ p {
   .light-drop i { animation: none; opacity: .7; }
 }
 @media print { .christmas-snow, .christmas-lights { display: none; } }
+[data-site-theme="tet"] { --chrome-surface:#561d25e8; --chrome-line:#d9ae6399; --cottage-shade:#10132220; }
+[data-site-theme="tet"] .book-cover,[data-site-theme="tet"] .turn-face.book-cover { background:radial-gradient(ellipse at 10% 0%,#be635038,transparent 65%),linear-gradient(120deg,#8b2530,#4e121e); color:#f5d997; }
+[data-site-theme="tet"] .cover-border { border-color:#d8b46a; box-shadow:inset 0 0 0 5px #671b25,inset 0 0 0 6px #b18b48; }
+[data-site-theme="tet"] .cover-role { color:#e3c58e; }
+.tet-effects { position:fixed; inset:0; pointer-events:none; z-index:20; overflow:hidden; }
+.tet-lanterns { position:absolute; inset:0; }
+.tet-lantern { position:absolute; top:0; left:calc(3% + var(--i)*30%); width:58px; height:110px; transform-origin:top; animation:tet-sway 6s ease-in-out infinite alternate; animation-delay:calc(var(--i)*-1.3s); border-left:1px solid #dfb46a; }
+.tet-lantern i { display:block; position:absolute; top:36px; left:-29px; width:58px; height:67px; border-radius:42%; border:2px solid #dfb46a; background:repeating-linear-gradient(90deg,transparent 0 12px,#ffc46644 13px 14px),radial-gradient(#ef754a,#a71e2f 75%); box-shadow:0 0 24px #faad4244; }
+.tet-lantern i::after { content:""; position:absolute; top:100%; left:26px; width:3px; height:27px; background:#d9ac57; }
+.tet-petal { position:absolute; top:-30px; width:10px; height:15px; border-radius:75% 15% 65% 25%; background:var(--petal); opacity:.75; animation:tet-fall var(--duration) linear infinite; animation-delay:var(--delay); }
+.tet-firework { position:absolute; top:15%; width:1px; height:1px; animation:tet-burst 9s ease-out infinite; animation-delay:var(--delay); }
+.tet-firework i { position:absolute; width:2px; height:70px; transform-origin:0 0; background:linear-gradient(transparent 30%,#efcc76 90%,transparent); }
+@keyframes tet-fall { to { transform:translate(80px,110vh) rotate(540deg); } }
+@keyframes tet-sway { from { transform:rotate(-5deg); } to { transform:rotate(5deg); } }
+@keyframes tet-burst { 0%,65%,100% { opacity:0; scale:.1; } 70% { opacity:.65; scale:.5; } 90% { opacity:0; scale:1.5; } }
+[data-ambient-paused="true"] .tet-effects * { animation-play-state:paused; }
+@media(max-width:760px) { .tet-lantern:nth-child(2),.tet-lantern:nth-child(3),.tet-petal:nth-child(n+14) { display:none; } .tet-lantern { scale:.65; } }
+@media(prefers-reduced-motion:reduce) { .tet-petal,.tet-firework { display:none; } .tet-lantern { animation:none; } }

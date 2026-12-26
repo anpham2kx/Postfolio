@@ -181,3 +181,11 @@ Sách khởi đầu bằng một bìa trước ở giữa. Bấm bìa, mũi tên
 `physical-book.spec.ts` kiểm tra hình học bìa, mở/khép hai đầu, kéo/hủy, resize, nhập nhanh, giữ bản nháp và reduced motion. Các test nội dung cũ mở bìa trước khi kiểm tra phần ruột sách. Đây là cơ chế mô phỏng riêng lấy cảm hứng từ Heyzine, không nhúng viewer Heyzine. Công cụ xem trực tiếp mẫu không hoạt động trong phiên thực hiện nên chưa xác nhận khớp từng khung hình với link tham khảo.
 
 Kiểm tra bản bìa ngày 13/11/2026: TypeScript, lint, 35 unit test và production build đạt. Bộ E2E cuối đạt 63 ca, bỏ qua 3 ca CDP touch ngoài Chromium, không thất bại. Chạy trên Chromium desktop/tablet/phone, Firefox desktop và WebKit desktop/phone mô phỏng; chưa thử trên thiết bị vật lý. Xem phạm vi và giới hạn cụ thể trong [docs/TESTING.md](docs/TESTING.md).
+
+## Chủ đề Tết
+
+Đặt `NEXT_PUBLIC_SITE_THEME=tet` rồi build lại. Chủ đề Tết cũng là mặc định khi biến trống hoặc không hợp lệ. Halloween và Christmas vẫn chọn được bằng giá trị cũ.
+
+Nền phố cổ được tạo bằng Imagegen và tối ưu WebP. Bìa đỏ đô, viền vàng, đèn lồng, cánh hoa đào/mai và pháo hoa CSS. Trang trí không bắt pointer, giảm số hạt trên điện thoại, dừng khi tab ẩn và tôn trọng reduced motion.
+
+Nhạc dùng tám file người dùng cung cấp trong `listTetMusic`, được sao chép nguyên bản sang `public/themes/tet/1.m4a` đến `8.m4a`. Phát tuần tự từ 1 đến 8 rồi quay lại 1. Chỉ tải bài hiện tại. Bấm đĩa hoa mai để dừng/phát. Autoplay vẫn tuân theo chính sách trình duyệt.
