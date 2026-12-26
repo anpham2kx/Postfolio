@@ -1874,3 +1874,7 @@ p {
 [data-ambient-paused="true"] .tet-effects * { animation-play-state:paused; }
 @media(max-width:760px) { .tet-lantern:nth-child(2),.tet-lantern:nth-child(3),.tet-petal:nth-child(n+14) { display:none; } .tet-lantern { scale:.65; } }
 @media(prefers-reduced-motion:reduce) { .tet-petal,.tet-firework { display:none; } .tet-lantern { animation:none; } }
+/* Keep fireworks above the reading area and decorations clear of mobile controls. */
+.tet-firework { top:3%; }
+.tet-firework i { height:32px; }
+@media(max-width:760px) { .tet-firework { display:none; } .tet-lantern { scale:.42; top:-28px; } }
