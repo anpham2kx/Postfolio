@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import { TetCorners } from "./tet-corners";
 
 export function TetEffects() {
-  return <><div className="tet-sky" aria-hidden="true">
+  return <><TetCorners /><div className="tet-sky" aria-hidden="true">
     {Array.from({length:14}, (_,i) => <span className="tet-sky-lantern" key={i} style={{left:`${3+i*29%94}%`, "--duration":`${22+i%7*3}s`, "--delay":`${-i*3.9}s`, "--size":`${18+i%4*7}px`, "--drift":`${i%2 ? -65:75}px`} as CSSProperties}><i /></span>)}
     {Array.from({length:12},(_,i) => <div key={i} className="tet-firework" style={{left:`${6+i*29%90}%`, top:`${5+i*17%52}%`, "--duration":`${5+i%4}s`, "--delay":`${-i*1.31}s`, "--spark":["#ffce70","#f594b7","#a1e3d3","#e5bcff"][i%4]} as CSSProperties}>{Array.from({length:18},(_,j)=><i key={j} style={{transform:`rotate(${j*20}deg)`}} />)}</div>)}
   </div><div className="tet-effects" aria-hidden="true">

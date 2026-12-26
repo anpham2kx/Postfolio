@@ -1890,3 +1890,11 @@ p {
 @media(max-width:760px) { .tet-sky .tet-firework:nth-child(n+21),.tet-sky-lantern:nth-child(n+8) { display:none; } .tet-sky .tet-firework i { height:42px; } }
 @media(prefers-reduced-motion:reduce) { .tet-sky { display:none; } }
 @media print { .tet-sky,.tet-effects { display:none; } }
+.tet-corners { position:fixed; inset:0; pointer-events:none; z-index:8; overflow:hidden; }
+.tet-corner { position:absolute; width:clamp(150px,22vw,320px); height:auto; filter:drop-shadow(0 4px 8px #130a1640); }
+.tet-corner.top-left { left:-8px; top:-10px; }
+.tet-corner.top-right { right:-8px; top:-10px; transform:scaleX(-1); }
+.tet-corner.bottom-left { left:-8px; bottom:-8px; }
+.tet-corner.bottom-right { right:-8px; bottom:-8px; transform:scaleX(-1); }
+@media(max-width:760px) { .tet-corner { width:120px; opacity:.85; } .tet-corner.top-left,.tet-corner.top-right { top:-30px; } .tet-corner.bottom-left,.tet-corner.bottom-right { bottom:-30px; } }
+@media print { .tet-corners { display:none; } }

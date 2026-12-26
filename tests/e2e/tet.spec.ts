@@ -5,6 +5,8 @@ test("Tet scene and sequential playlist preserve book navigation", async ({page}
   await expect(page.locator(".tet-effects")).toHaveCSS("pointer-events", "none");
   await expect(page.locator(".tet-sky")).toHaveCSS("pointer-events", "none");
   await expect(page.locator(".tet-sky-lantern")).toHaveCount(14);
+  await expect(page.locator(".tet-corner")).toHaveCount(4);
+  await expect(page.locator(".tet-corners")).toHaveCSS("pointer-events", "none");
   await expect(page.locator(".tet-firework")).toHaveCount(12);
   await expect(page.locator(".christmas-snow,.falling-leaves")).toHaveCount(0);
   await expect(page.locator(".book")).toHaveAttribute("data-ready", "true");
