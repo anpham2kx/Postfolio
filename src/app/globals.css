@@ -1878,3 +1878,15 @@ p {
 .tet-firework { top:3%; }
 .tet-firework i { height:32px; }
 @media(max-width:760px) { .tet-firework { display:none; } .tet-lantern { scale:.42; top:-28px; } }
+/* Distant sky animation stays behind the book. */
+.tet-sky { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.tet-sky .tet-firework { display:block; animation:tet-sky-burst var(--duration) ease-out infinite; animation-delay:var(--delay); }
+.tet-sky .tet-firework i { height:65px; background:linear-gradient(transparent 28%,var(--spark) 80%,transparent); }
+.tet-sky-lantern { position:absolute; top:100%; width:var(--size); height:calc(var(--size)*1.35); border-radius:30% 30% 42% 42%; border:1px solid #ffcd72aa; background:radial-gradient(ellipse at 50% 85%,#fff4ad,#f5a146 35%,#ba3037 85%); box-shadow:0 0 18px #fba44266; animation:tet-rise var(--duration) linear infinite; animation-delay:var(--delay); }
+.tet-sky-lantern i { position:absolute; bottom:-2px; left:25%; width:50%; height:5px; border-radius:50%; background:#fff0a0; box-shadow:0 0 8px #ffeab0; }
+@keyframes tet-rise { 0% { transform:translate(0,40px) scale(1); opacity:0; } 8% { opacity:.85; } 85% { opacity:.7; } 100% { transform:translate(var(--drift),-120vh) scale(.45); opacity:0; } }
+@keyframes tet-sky-burst { 0%,15% { opacity:0; transform:scale(.05); } 22% { opacity:.85; } 48%,100% { opacity:0; transform:scale(1.6); } }
+[data-ambient-paused="true"] .tet-sky * { animation-play-state:paused; }
+@media(max-width:760px) { .tet-sky .tet-firework:nth-child(n+21),.tet-sky-lantern:nth-child(n+8) { display:none; } .tet-sky .tet-firework i { height:42px; } }
+@media(prefers-reduced-motion:reduce) { .tet-sky { display:none; } }
+@media print { .tet-sky,.tet-effects { display:none; } }
