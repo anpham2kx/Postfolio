@@ -125,7 +125,9 @@ export function BackgroundMusic({ src, playlist, children }: { src: string; play
           else setPlayback("playing");
         }}
         onPause={() => {
-          if (mounted.current && audioRef.current?.paused) {
+          // Native playback emits pause immediately before ended. Keep playback
+          // intent alive so onEnded can advance the playlist automatically.
+          if (mounted.current && audioRef.current?.paused && !audioRef.current.ended) {
             wanted.current = false;
             setPlayback((current) =>
               current === "error" ? current : "paused",

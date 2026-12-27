@@ -172,3 +172,5 @@ npm run test:e2e
 Trên PowerShell dùng `npm.cmd`, `npx.cmd`, `Copy-Item` như README. Trong môi trường sandbox Windows của phiên làm việc, Chromium chạy được trong sandbox nhưng Firefox và teardown tiến trình bị giới hạn; bộ E2E cuối đã chạy với quyền tạo tiến trình được môi trường cho phép. Không thay đổi thiết lập bảo mật máy.
 
 HTML report chi tiết được tạo tại `playwright-report/index.html` (gitignored). Lệnh `npx playwright show-report` mở report; trace được lưu khi có thất bại. Ngày/phiên bản/kích thước ở tài liệu này là phạm vi kiểm thử cụ thể, không phải tuyên bố hỗ trợ mọi phiên bản.
+
+Sửa playlist ngày 27/12/2026: sự kiện pause do kết thúc tự nhiên không xóa ý định phát nhạc. Kiểm thử Tết tua đến 0,15 giây cuối mỗi bài rồi chờ trình duyệt phát pause/ended thật, xác nhận chuỗi 1→2→…→8→1. Kiểm thử này thay thế cách dispatch ended tổng hợp vốn bỏ sót lỗi dừng sau bài đầu.
