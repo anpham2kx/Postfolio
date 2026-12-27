@@ -7,7 +7,11 @@ test("Tet scene and sequential playlist preserve book navigation", async ({page}
   await expect(page.locator(".tet-sky-lantern")).toHaveCount(14);
   await expect(page.locator(".tet-corner")).toHaveCount(4);
   await expect(page.locator(".tet-corners")).toHaveCSS("pointer-events", "none");
-  await expect(page.locator(".tet-firework")).toHaveCount(12);
+  await expect(page.locator(".tet-fireworks-canvas")).toHaveCount(1);
+  await expect.poll(()=>page.locator(".tet-fireworks-canvas").evaluate((node:HTMLCanvasElement)=>{
+    const pixels=node.getContext("2d")?.getImageData(0,0,node.width,node.height).data;
+    return pixels?.some((value,index)=>index%4===3&&value>0) ?? false;
+  })).toBe(true);
   await expect(page.locator(".christmas-snow,.falling-leaves")).toHaveCount(0);
   await expect(page.locator(".book")).toHaveAttribute("data-ready", "true");
   await page.getByRole("button",{name:"Trang sau",exact:true}).click();

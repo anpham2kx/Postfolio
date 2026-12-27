@@ -1898,3 +1898,4 @@ p {
 .tet-corner.bottom-right { right:-8px; bottom:-8px; transform:scaleX(-1); }
 @media(max-width:760px) { .tet-corner { width:120px; opacity:.85; } .tet-corner.top-left,.tet-corner.top-right { top:-30px; } .tet-corner.bottom-left,.tet-corner.bottom-right { bottom:-30px; } }
 @media print { .tet-corners { display:none; } }
+.tet-fireworks-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }

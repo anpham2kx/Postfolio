@@ -189,3 +189,5 @@ Kiểm tra bản bìa ngày 13/11/2026: TypeScript, lint, 35 unit test và produ
 Nền phố cổ được tạo bằng Imagegen và tối ưu WebP. Bìa đỏ đô, viền vàng, đèn lồng, cánh hoa đào/mai và pháo hoa CSS. Trang trí không bắt pointer, giảm số hạt trên điện thoại, dừng khi tab ẩn và tôn trọng reduced motion.
 
 Nhạc dùng tám file người dùng cung cấp trong `listTetMusic`, được sao chép nguyên bản sang `public/themes/tet/1.m4a` đến `8.m4a`. Phát tuần tự từ 1 đến 8 rồi quay lại 1. Chỉ tải bài hiện tại. Bấm đĩa hoa mai để dừng/phát. Autoplay vẫn tuân theo chính sách trình duyệt.
+
+Pháo hoa theo video tham khảo dùng canvas 2D với tên lửa, chùm hạt vàng trắng, đuôi sáng, lực cản và trọng lực. Giới hạn 1.000 hạt, giảm số hạt và nhịp phóng trên điện thoại, giới hạn DPR 1,5. Dừng RAF khi tab ẩn hoặc reduced motion. Không trích nhạc hay hình ảnh từ video tham khảo.
