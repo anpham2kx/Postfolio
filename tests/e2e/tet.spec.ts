@@ -20,13 +20,12 @@ test("Tet scene and sequential playlist preserve book navigation", async ({page}
   const audio = page.locator(".music-player audio");
   if (await audio.evaluate((a:HTMLAudioElement)=>a.paused)) await page.locator(".record-button").click();
   await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(false);
-  for(const number of [2,3,4,5,6,7,8,1]) {
-    // Seek near the end, then let the browser emit native pause/ended events.
+  await expect(audio).toHaveAttribute("src", "/themes/tet/music-2027.m4a");
+  await expect(audio).toHaveJSProperty("loop", true);
     await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>Number.isFinite(a.duration))).toBe(true);
     await audio.evaluate((a:HTMLAudioElement)=>{ a.currentTime = a.duration - 0.15; });
-    await expect(audio).toHaveJSProperty("src", `http://127.0.0.1:3100/themes/tet/${number}.m4a`);
+    await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.currentTime)).toBeLessThan(5);
     await expect.poll(()=>audio.evaluate((a:HTMLAudioElement)=>a.paused)).toBe(false);
-  }
   await page.screenshot({path:info.outputPath("tet.png"),fullPage:true});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.emulateMedia({reducedMotion:"reduce"});

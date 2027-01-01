@@ -4,8 +4,7 @@ import type { SiteTheme } from "./types";
 export const tet: SiteTheme = {
   id: "tet", name: "Phố cổ đêm giao thừa",
   background: "/themes/tet/background-cartoon.webp",
-  music: "/themes/tet/1.m4a",
-  playlist: Array.from({ length: 8 }, (_, i) => `/themes/tet/${i + 1}.m4a`),
+  music: "/themes/tet/music-2027.m4a",
   colors: {
     "--cover": "#721c25", "--accent": "#9b2836", "--accent-hover": "#771e2b",
     "--accent-soft": "#faeee6", "--paper": "#fffdf6", "--paper-alt": "#f5eddf",

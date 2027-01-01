@@ -191,3 +191,5 @@ Nền phố cổ được tạo bằng Imagegen và tối ưu WebP. Bìa đỏ �
 Nhạc dùng tám file người dùng cung cấp trong `listTetMusic`, được sao chép nguyên bản sang `public/themes/tet/1.m4a` đến `8.m4a`. Phát tuần tự từ 1 đến 8 rồi quay lại 1. Chỉ tải bài hiện tại. Bấm đĩa hoa mai để dừng/phát. Autoplay vẫn tuân theo chính sách trình duyệt.
 
 Pháo hoa theo video tham khảo dùng canvas 2D với tên lửa, chùm hạt vàng trắng, đuôi sáng, lực cản và trọng lực. Giới hạn 1.000 hạt, giảm số hạt và nhịp phóng trên điện thoại, giới hạn DPR 1,5. Dừng RAF khi tab ẩn hoặc reduced motion. Không trích nhạc hay hình ảnh từ video tham khảo.
+
+Cập nhật nhạc Tết 01/01/2027: dùng bản nhạc không lời mới do người dùng cung cấp, dài khoảng 3 giờ 23 phút và phát lặp lại. Bản triển khai `public/themes/tet/music-2027.m4a` dùng AAC 48 kbps để nằm dưới giới hạn file GitHub, có giảm chất lượng so với file gốc. File gốc trong listTetMusic được giữ nguyên. Cấu hình Tết hiện không dùng playlist tám bài cũ.
